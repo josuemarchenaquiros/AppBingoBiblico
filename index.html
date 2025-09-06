@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bingo Bíblico - Antiguo Testamento</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-green-200 to-yellow-200 min-h-screen flex flex-col items-center justify-center p-6">
+  <h1 class="text-4xl font-bold text-green-800 mb-6 drop-shadow-lg">Bingo Bíblico 🎲</h1>
+
+  <div class="bg-white rounded-2xl shadow-xl p-6 w-full max-w-2xl text-center">
+    <h2 class="text-2xl font-semibold mb-4 text-green-700">Libros del Antiguo Testamento</h2>
+
+    <div id="currentBook" class="text-3xl font-bold text-yellow-700 mb-6 h-12 flex items-center justify-center">
+      Pulsa el botón para empezar
+    </div>
+
+    <!-- Spinner -->
+    <div id="spinner" class="hidden mb-6 flex justify-center">
+      <div class="w-10 h-10 border-4 border-green-600 border-dashed rounded-full animate-spin"></div>
+    </div>
+
+    <button id="spinBtn" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-xl shadow-md transition">
+      Girar Tómbola
+    </button>
+
+    <h3 class="text-xl font-semibold mt-6 mb-2 text-green-800">Libros ya salidos:</h3>
+    <div id="usedBooks" class="grid grid-cols-2 md:grid-cols-3 gap-2 text-sm text-gray-700 max-h-64 overflow-y-auto p-2 border rounded-lg bg-gray-50"></div>
+  </div>
+
+  <script>
+    const books = [
+      "Génesis", "Éxodo", "Levítico", "Números", "Deuteronomio",
+      "Josué", "Jueces", "Rut", "1 Samuel", "2 Samuel",
+      "1 Reyes", "2 Reyes", "1 Crónicas", "2 Crónicas", "Esdras",
+      "Nehemías", "Ester", "Job", "Salmos", "Proverbios",
+      "Eclesiastés", "Cantares", "Isaías", "Jeremías", "Lamentaciones",
+      "Ezequiel", "Daniel", "Oseas", "Joel", "Amós",
+      "Abdías", "Jonás", "Miqueas", "Nahúm", "Habacuc",
+      "Sofonías", "Hageo", "Zacarías", "Malaquías"
+    ];
+
+    let remaining = [...books];
+    let used = [];
+
+    const currentBookEl = document.getElementById("currentBook");
+    const usedBooksEl = document.getElementById("usedBooks");
+    const spinBtn = document.getElementById("spinBtn");
+    const spinner = document.getElementById("spinner");
+
+    spinBtn.addEventListener("click", () => {
+      if (remaining.length === 0) {
+        currentBookEl.textContent = "🎉 ¡Todos los libros ya salieron!";
+        return;
+      }
+
+      currentBookEl.textContent = "";
+      spinner.classList.remove("hidden");
+
+      setTimeout(() => {
+        spinner.classList.add("hidden");
+
+        const randomIndex = Math.floor(Math.random() * remaining.length);
+        const chosenBook = remaining.splice(randomIndex, 1)[0];
+        used.push(chosenBook);
+
+        currentBookEl.textContent = chosenBook;
+        renderUsedBooks();
+      }, 2000); // 2 segundos de espera simulando la carga
+    });
+
+    function renderUsedBooks() {
+      usedBooksEl.innerHTML = used.map(b => `<div class="bg-yellow-100 rounded-lg px-2 py-1 shadow">${b}</div>`).join("");
+    }
+  </script>
+</body>
+</html>
